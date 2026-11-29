@@ -10,7 +10,7 @@
   "main": "./src/core.mjs",
   "scripts": {
     "start": "node ./src/server.mjs",
-    "test": "node --test ./test/voice-mcp.test.mjs"
+    "test": "node --test ./test/voice-mcp.test.mjs ./test/memoreal-docs.test.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

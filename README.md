@@ -41,7 +41,7 @@ claude mcp add kolivri-voice \
   -e KOLIVRI_API_KEY="your-kolivri-api-key" \
   -e KOLIVRI_WEBHOOK_ID="your-webhook-id" \
   -e KOLIVRI_VERIFIED_CALLER_ID="+97235550199" \
-  -- node /path/to/kolivri-code/kolivri-voice-mcp/src/server.mjs
+  -- node /path/to/kolivri-voice-mcp/src/server.mjs
 ```
 
 ### 2. OpenCode (`~/.config/opencode/opencode.json`)
@@ -53,7 +53,7 @@ Add `kolivri-voice` under the `"mcp"` key in `opencode.json`:
   "mcp": {
     "kolivri-voice": {
       "type": "local",
-      "command": ["node", "/path/to/kolivri-code/kolivri-voice-mcp/src/server.mjs"],
+      "command": ["node", "/path/to/kolivri-voice-mcp/src/server.mjs"],
       "environment": {
         "KOLIVRI_API_KEY": "your-kolivri-api-key",
         "KOLIVRI_WEBHOOK_ID": "your-webhook-id",
@@ -72,7 +72,7 @@ Add `kolivri-voice` under the `"mcp"` key in `opencode.json`:
   "mcpServers": {
     "kolivri-voice": {
       "command": "node",
-      "args": ["/path/to/kolivri-code/kolivri-voice-mcp/src/server.mjs"],
+      "args": ["/path/to/kolivri-voice-mcp/src/server.mjs"],
       "env": {
         "KOLIVRI_API_KEY": "your-kolivri-api-key",
         "KOLIVRI_WEBHOOK_ID": "your-webhook-id",
@@ -94,8 +94,20 @@ docker run -i --rm \
   kolivri-voice-mcp
 ```
 
+## 12.9 ms Returning-Caller & Agent Memory (Powered by Memoreal)
+
+For high-volume voice agents, call centers, and customer support bots, instant context is essential. Pair `kolivri-voice-mcp` with [Memoreal](https://memoreal.kolivri.com/?market=call-center&utm_source=kolivri-voice-mcp) to equip your voice agents with sub-13ms cross-call entity recall, caller history, and temporal supersession across 15 languages.
+
+Install and configure Memoreal MCP in one command:
+
+```bash
+npx -y @kolivri/memoreal-mcp setup
+```
+
+Explore documentation, benchmarks, and multi-agent voice memory playbooks at [memoreal.kolivri.com/?market=call-center&utm_source=kolivri-voice-mcp](https://memoreal.kolivri.com/?market=call-center&utm_source=kolivri-voice-mcp).
+
 ## Running Tests
 
 ```bash
-node --test kolivri-voice-mcp/test/voice-mcp.test.mjs
+npm test
 ```
